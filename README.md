@@ -14,11 +14,17 @@ paragraph, one low-friction call to action with a one-word reply
 option, a wrong-person P.S., and a day-3 follow-up with an easy
 out. Every `[bracket]` is a fill-in blank.
 
-`main.py` validates the formula against the gate (UTF-8 text of
-1 to 1000 characters, all required pieces present and in order,
-balanced placeholders, phone-length subject lines) and writes it
-to `/output/entry.txt`, or to `$MAKEFUN_OUTPUT_DIR/entry.txt` when
-that variable is set.
+`main.py` validates the formula before writing it: UTF-8 text of
+1 to 1000 characters; all required pieces present, in order, and
+exactly once where the formula calls for one (CTA, P.S., follow-up);
+every `[placeholder]` well-formed (no empty, nested, stray, or
+multi-line brackets, and `[Name]`/`[pain]` recurring through the
+template); four distinct subject variants in numbered order, each
+at most 60 characters with a fill-in blank; and copy-paste hygiene
+(no tabs, double spaces, trailing spaces, or control characters).
+It writes to `/output/entry.txt`, or to
+`$MAKEFUN_OUTPUT_DIR/entry.txt` when that variable is set, and
+verifies the written bytes by reading them back.
 
 Run it with:
 
